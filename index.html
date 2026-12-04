@@ -438,38 +438,7 @@ async function submitOrder(e) {
     Totaal: `€${total}`
   };
 
-    try {
+  try {
     const res = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(payload)
-    });
-    const data = await res.json();
-    if (data.success) {
-      statusEl.style.color = "#10b981";
-      statusEl.innerText = lang === "nl"
-        ? "✅ Bestelling ontvangen! Ik neem snel contact met je op."
-        : "✅ Order received! I will contact you soon.";
-      cart = {};
-      render();
-      updateCartUI();
-      document.getElementById("order-form").reset();
-    } else {
-      throw new Error("Submit failed");
-    }
-  } catch (err) {
-    statusEl.style.color = "#f87171";
-    statusEl.innerText = lang === "nl"
-      ? "Er ging iets mis. Probeer het opnieuw."
-      : "Something went wrong. Please try again.";
-    submitBtn.disabled = false;
-  }
-}
-
-renderFilters();
-render();
-updateCartUI();
-</script>
-</body>
-</html>
-
+      headers: { "Content-Ty
